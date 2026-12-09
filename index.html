@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MegaStrong Fitness Sede Uno | Gimnasio en Av. General Flores 3430 (demo)</title>
+<meta name="description" content="Demo de página de inicio para MegaStrong Fitness, sede Uno. Gimnasio en Av. General Flores 3430, Montevideo. Lunes a viernes de 6 a 23 h, sábados de 9 a 17 h.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --negro:#0B0B0C; --carbon:#141416; --carbon2:#1C1C1F; --linea:rgba(244,242,236,.12);
+  --rojo:#E3211B; --rojo2:#FF3B2F; --lima:#94E03A; --lima2:#7CCB22;
+  --hueso:#F4F2EC; --gris:#A3A3AA; --pend:#FFD23F;
+  --fd:'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --fb:'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease:cubic-bezier(.7,0,.2,1);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--fb);background:var(--negro);color:var(--hueso);line-height:1.5;font-size:17px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--lima);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--lima);color:var(--negro);padding:10px 14px;border-radius:8px;z-index:200;font-weight:700}
+.skip:focus{left:8px}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+.eyebrow{font-family:var(--fb);font-weight:700;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--lima)}
+.display{font-family:var(--fd);font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.005em}
+.h2{font-family:var(--fd);font-weight:900;text-transform:uppercase;line-height:.9;font-size:clamp(48px,9vw,112px)}
+.h2 .r{color:var(--rojo)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:#d6d4cf;max-width:40ch}
+
+/* Etiquetas de pendiente */
+.pend{display:inline-flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4;font-weight:600;color:var(--pend);border:1.5px dashed rgba(255,210,63,.55);background:rgba(255,210,63,.06);padding:8px 12px;border-radius:10px;max-width:52ch}
+.pend::before{content:"PENDIENTE";flex:none;font-size:10.5px;letter-spacing:.14em;font-weight:800;background:var(--pend);color:var(--negro);padding:3px 6px;border-radius:4px;margin-top:1px}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 24px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s var(--ease),background .25s,box-shadow .25s;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:var(--lima);color:var(--negro);box-shadow:0 10px 30px -10px rgba(148,224,58,.6)}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(148,224,58,.8)}
+.btn-ghost{background:rgba(244,242,236,.08);color:var(--hueso);border:1px solid rgba(244,242,236,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(244,242,236,.16)}
+.btn-red{background:var(--rojo);color:#fff}
+.btn-red:hover{transform:translateY(-2px);background:var(--rojo2)}
+
+/* ---------- Cabecera ---------- */
+.top{position:fixed;left:0;right:0;top:0;z-index:90;display:flex;align-items:center;gap:12px;height:64px;padding:0 14px 0 18px;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.top.solid{background:rgba(11,11,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--linea)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand .ring{width:34px;height:34px;flex:none}
+.brand b{font-family:var(--fd);font-weight:900;font-size:24px;letter-spacing:.02em;line-height:1}
+.brand b i{font-style:normal;color:var(--rojo)}
+.brand small{display:block;font-size:10px;letter-spacing:.22em;font-weight:700;color:var(--lima);margin-top:2px}
+.nav{display:none;gap:4px}
+.nav a{text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:8px;color:#d9d7d2}
+.nav a:hover,.nav a.on{color:#fff;background:rgba(244,242,236,.08)}
+.top .btn{height:44px;padding:0 16px;font-size:14.5px;border-radius:10px}
+.top .btn span{display:none}
+.menu-btn{all:unset;cursor:pointer;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(244,242,236,.08)}
+.menu-btn i{display:block;width:18px;height:2px;background:currentColor;position:relative;transition:background .3s}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;transition:transform .4s var(--ease)}
+.menu-btn i::before{top:-6px}.menu-btn i::after{top:6px}
+.menu-open .menu-btn i{background:transparent}
+.menu-open .menu-btn i::before{transform:translateY(6px) rotate(45deg)}
+.menu-open .menu-btn i::after{transform:translateY(-6px) rotate(-45deg)}
+.sheet{position:fixed;inset:0;z-index:85;background:var(--negro);display:flex;flex-direction:column;justify-content:center;padding:90px 24px calc(40px + var(--safe-b));clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease);visibility:hidden}
+.menu-open .sheet{clip-path:inset(0 0 0 0);visibility:visible}
+.sheet a{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:clamp(44px,12vw,64px);line-height:1.02;text-decoration:none;display:flex;gap:14px;align-items:baseline;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s var(--ease)}
+.sheet a small{font-family:var(--fb);font-size:13px;color:var(--rojo);font-weight:700}
+.menu-open .sheet a{opacity:1;transform:none}
+.menu-open .sheet a:nth-child(2){transition-delay:.05s}.menu-open .sheet a:nth-child(3){transition-delay:.1s}.menu-open .sheet a:nth-child(4){transition-delay:.15s}.menu-open .sheet a:nth-child(5){transition-delay:.2s}.menu-open .sheet a:nth-child(6){transition-delay:.25s}
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--sp,0));background:linear-gradient(90deg,var(--rojo),var(--lima));z-index:95}
+@media (min-width:1000px){
+  .top{height:76px;padding:0 28px}
+  .nav{display:flex}
+  .menu-btn{display:none}
+  .top .btn span{display:inline}
+}
+
+/* ---------- Riel de recorrido (escritorio) ---------- */
+.rail{display:none}
+@media (min-width:1000px){
+  .rail{display:flex;position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:70;flex-direction:column;gap:6px;opacity:0;transition:opacity .5s}
+  .rail.show{opacity:1}
+  .rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;height:24px}
+  .rail a span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);opacity:0;transform:translateX(6px);transition:.3s}
+  .rail a i{width:8px;height:8px;border-radius:2px;background:rgba(244,242,236,.25);transform:rotate(45deg);transition:.3s}
+  .rail a:hover span,.rail a.on span{opacity:1;transform:none}
+  .rail a.on i{background:var(--rojo);width:10px;height:10px}
+  .rail a.on span{color:#fff}
+}
+
+/* ---------- HERO: fachada -> adentro ---------- */
+.hero{position:relative;height:270vh;height:270svh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#060608}
+.scene{position:absolute;inset:0;will-change:transform,opacity}
+.scene svg{width:100%;height:100%}
+.facade{transform-origin:50% 86%}
+.interior{opacity:0}
+.hero-copy{position:absolute;left:0;right:0;top:0;padding:96px 20px 0;z-index:3;will-change:transform,opacity}
+.hero-copy .wrap{width:min(1180px,100%)}
+.hero h1{font-family:var(--fd);font-weight:900;text-transform:uppercase;line-height:.84;font-size:clamp(68px,19vw,200px);letter-spacing:-.01em;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.hero h1 .l{display:block;overflow:hidden;padding:.14em 0 .04em;margin-top:-.14em}
+.hero h1 .l span{display:block;transform:translateY(105%);animation:up 1s var(--ease) forwards}
+.hero h1 .l:nth-child(2) span{animation-delay:.12s;color:var(--rojo)}
+@keyframes up{to{transform:none}}
+.hero .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:14px;opacity:0;animation:fade .8s .3s forwards}
+.hero .eyebrow::before{content:"";width:26px;height:3px;background:var(--rojo)}
+.hero-sub{margin-top:18px;max-width:34ch;font-size:clamp(16px,1.5vw,19px);color:#e5e3de;text-shadow:0 2px 14px rgba(0,0,0,.8);opacity:0;animation:fade .8s .5s forwards}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;opacity:0;animation:fade .8s .65s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px;background:rgba(11,11,12,.6);border:1px solid var(--linea);margin-top:16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;animation:fade .8s .8s forwards}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--lima);box-shadow:0 0 0 0 rgba(148,224,58,.7);animation:ping 1.8s infinite}
+.status.closed i{background:var(--rojo);animation:none}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(148,224,58,0)}100%{box-shadow:0 0 0 0 rgba(148,224,58,0)}}
+.cue{position:absolute;left:50%;bottom:calc(22px + var(--safe-b));transform:translateX(-50%);z-index:3;font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;text-shadow:0 2px 10px #000}
+.cue i{width:2px;height:34px;background:linear-gradient(var(--lima),transparent);animation:cue 1.6s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.inside{position:absolute;inset:auto 0 0 0;z-index:3;padding:0 20px calc(48px + var(--safe-b));opacity:0;pointer-events:none;will-change:transform,opacity}
+.inside .display{font-size:clamp(50px,13vw,124px);max-width:11ch}
+.inside .display span{color:var(--lima)}
+.inside p{margin-top:10px;color:#dcdad5;max-width:36ch}
+.shade{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(6,6,8,.82) 0%,rgba(6,6,8,.35) 38%,rgba(6,6,8,0) 55%);pointer-events:none}
+.shade2{position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,rgba(6,6,8,.95) 0%,rgba(6,6,8,.7) 45%,rgba(6,6,8,.15) 80%);opacity:0;pointer-events:none}
+@media (min-width:1000px){
+  .hero-copy{padding:140px 28px 0}
+  .facade{left:34%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+  .hero h1{font-size:clamp(90px,10.5vw,170px)}
+  .shade{background:linear-gradient(90deg,rgba(6,6,8,.85) 0%,rgba(6,6,8,.45) 40%,rgba(6,6,8,0) 65%)}
+  .inside{padding:0 28px 70px}
+}
+/* sign variants inside SVG */
+.sign-p{display:none}
+@media (max-aspect-ratio:1/1){.sign-l{display:none}.sign-p{display:inline}.facade{top:46%}}
+@media (max-width:420px){.hero-cta .lg{display:none}.hero-cta .btn{padding:0 18px}}
+
+/* ---------- Separador de cinta ---------- */
+.tape{position:relative;z-index:4;overflow:hidden;background:var(--rojo);color:#fff;transform:rotate(-2deg) scale(1.04);margin:-30px 0 0;box-shadow:0 20px 40px -20px #000}
+.tape.lime{background:var(--lima);color:var(--negro);transform:rotate(1.5deg) scale(1.04)}
+.tape .run{display:flex;width:max-content;gap:28px;padding:13px 0;font-family:var(--fd);font-weight:900;font-size:26px;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;transform:translateX(var(--tx,0))}
+.tape .run b{display:inline-flex;align-items:center;gap:28px}
+.tape .run b::after{content:"";width:10px;height:10px;background:currentColor;transform:rotate(45deg)}
+
+/* ---------- Secciones ---------- */
+section.blk{position:relative;padding:110px 0}
+.sec-head{display:grid;gap:18px;margin-bottom:46px}
+.num{font-family:var(--fd);font-weight:800;font-size:15px;letter-spacing:.18em;color:var(--gris)}
+.num b{color:var(--rojo)}
+
+/* reveal */
+[data-r]{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+[data-r].in{opacity:1;transform:none}
+[data-r="clip"]{opacity:1;transform:none;padding-top:.16em;margin-top:-.16em;clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--ease)}
+[data-r="clip"].in{clip-path:inset(0 0 0 0)}
+[data-r="wipe"]{opacity:1;transform:none;clip-path:inset(0 100% 0 0);transition:clip-path 1.1s var(--ease)}
+[data-r="wipe"].in{clip-path:inset(0 0 0 0)}
+
+/* ---------- Entrada / molinete ---------- */
+.entry{background:var(--carbon)}
+.entry-grid{display:grid;gap:44px;align-items:center}
+.scan{position:relative;aspect-ratio:4/5;max-width:440px;width:100%;margin:0 auto;border-radius:22px;background:radial-gradient(120% 90% at 50% 20%,#23262a,#0e0f11 70%);border:1px solid var(--linea);overflow:hidden}
+.scan svg{width:100%;height:100%}
+.scan .line{animation:scanl 2.4s ease-in-out infinite}
+@keyframes scanl{0%,100%{transform:translateY(0)}50%{transform:translateY(150px)}}
+.scan .ok{opacity:0;transition:opacity .4s .9s}
+.scan.in .ok{opacity:1}
+.scan .bars{transition:transform 1.1s 1.3s var(--ease);transform-origin:300px 560px;transform-box:view-box}
+.scan.in .bars{transform:rotate(-58deg)}
+.steps{list-style:none;display:grid;gap:14px;margin:30px 0 24px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start;padding:18px;border-radius:16px;background:rgba(244,242,236,.04);border:1px solid var(--linea)}
+.steps li::before{counter-increment:s;content:"0" counter(s);font-family:var(--fd);font-weight:900;font-size:40px;line-height:.9;color:var(--rojo)}
+.steps b{display:block;font-size:17px;margin-bottom:3px}
+.steps span{color:var(--gris);font-size:15.5px}
+@media (min-width:900px){.entry-grid{grid-template-columns:1fr 1.1fr;gap:80px}}
+
+/* ---------- Espacios: recorrido horizontal ---------- */
+.spaces{position:relative;height:420vh;height:420svh;background:var(--negro)}
+.spaces .pin{background:var(--negro);display:flex;flex-direction:column;justify-content:center}
+.spaces-head{position:absolute;left:0;right:0;top:84px;z-index:2}
+.spaces-head .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.spaces-head .h2{font-size:clamp(42px,7vw,88px)}
+.count{font-family:var(--fd);font-weight:900;font-size:22px;color:var(--gris);white-space:nowrap}
+.count b{color:#fff;font-size:44px}
+.track{display:flex;gap:18px;padding:0 20px;width:max-content;will-change:transform;margin-top:120px}
+.room{position:relative;width:min(84vw,980px);height:min(62vh,560px);height:min(62svh,560px);border-radius:24px;overflow:hidden;background:var(--carbon);border:1px solid var(--linea);flex:none}
+.room svg.art{position:absolute;inset:0;width:100%;height:100%;transform:scale(calc(1.12 - var(--v,0) * .12));transition:transform .2s linear}
+.room .cap{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(0deg,rgba(11,11,12,.95),rgba(11,11,12,0));z-index:2}
+.room .cap .display{font-size:clamp(40px,7vw,74px)}
+.room .cap p{color:#d4d2cd;max-width:44ch;margin-top:6px;font-size:15.5px}
+.room .tag{position:absolute;top:16px;left:16px;z-index:2;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 9px;border-radius:6px;border:1.5px dashed rgba(255,210,63,.7);color:var(--pend);background:rgba(11,11,12,.6)}
+.room .idx{position:absolute;top:10px;right:18px;z-index:2;font-family:var(--fd);font-weight:900;font-size:64px;color:rgba(244,242,236,.12)}
+@media (min-width:1000px){.track{padding:0 max(28px,calc((100vw - 1180px)/2))}.room .cap{padding:34px}}
+
+/* ---------- Actividades ---------- */
+.acts{display:grid;gap:14px}
+.act{position:relative;border-radius:20px;padding:26px;background:var(--carbon);border:1px solid var(--linea);overflow:hidden;display:flex;flex-direction:column;min-height:280px;transition:transform .4s var(--ease),border-color .3s}
+.act:hover{transform:translateY(-4px);border-color:rgba(227,33,27,.6)}
+.act .ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:rgba(227,33,27,.14);color:var(--rojo);margin-bottom:22px}
+.act .ico svg{width:30px;height:30px}
+.act h3{font-family:var(--fd);font-weight:900;font-size:40px;text-transform:uppercase;line-height:.92}
+.act p{color:var(--gris);margin-top:10px;font-size:15.5px}
+.act .when{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:#d9d7d2}
+.act .when a{color:var(--lima);text-decoration:none;font-weight:800}
+.act .when a:hover{text-decoration:underline}
+.act.pending{background:transparent;border:1.5px dashed rgba(255,210,63,.45)}
+.act.pending .ico{background:rgba(255,210,63,.1);color:var(--pend)}
+.act::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;background:repeating-linear-gradient(-45deg,rgba(227,33,27,.10) 0 10px,transparent 10px 20px);border-radius:50%}
+.act.pending::after{display:none}
+@media (min-width:700px){.acts{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.acts{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- Horarios ---------- */
+.hours{background:var(--carbon)}
+.sched{display:grid;gap:12px;margin-top:10px}
+.day{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.day .d{font-family:var(--fd);font-weight:900;font-size:24px;text-transform:uppercase;line-height:1}
+.day .d small{display:block;font-family:var(--fb);font-size:12px;font-weight:600;color:var(--gris);letter-spacing:0;text-transform:none;margin-top:3px}
+.bar{position:relative;height:52px;border-radius:12px;background:repeating-linear-gradient(90deg,rgba(244,242,236,.06) 0 1px,transparent 1px calc(100%/24)),rgba(244,242,236,.03);border:1px solid var(--linea);overflow:hidden}
+.bar .open{position:absolute;top:6px;bottom:6px;left:calc(var(--a)/24*100%);width:calc((var(--b) - var(--a))/24*100%);border-radius:8px;background:linear-gradient(90deg,var(--rojo),#ff5a2a);display:flex;align-items:center;padding:0 12px;font-weight:800;font-size:14px;color:#fff;white-space:nowrap;transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease)}
+.sched.in .open{transform:none}
+.day.today .d{color:var(--lima)}
+.day.today .bar{border-color:rgba(148,224,58,.6)}
+.bar .now{position:absolute;top:0;bottom:0;width:2px;background:var(--lima);left:calc(var(--n)/24*100%);box-shadow:0 0 12px var(--lima);z-index:2}
+.bar .none{position:absolute;inset:0;display:flex;align-items:center;padding:0 14px;font-size:13.5px;font-weight:700;color:var(--pend)}
+.axis{display:grid;grid-template-columns:96px 1fr;gap:14px;font-size:11.5px;color:var(--gris);font-weight:700}
+.axis div{display:flex;justify-content:space-between}
+.hours-foot{display:grid;gap:14px;margin-top:34px}
+@media (min-width:900px){.hours-foot{grid-template-columns:1fr auto;align-items:center}}
+@media (max-width:600px){.day{grid-template-columns:70px 1fr}.axis{grid-template-columns:70px 1fr}.day .d{font-size:21px}.bar .open{font-size:12.5px;padding:0 8px}}
+
+/* ---------- Plan anual ---------- */
+.plan{overflow:hidden}
+.plan-card{position:relative;border-radius:28px;background:var(--rojo);color:#fff;padding:34px 24px;overflow:hidden;isolation:isolate}
+.plan-card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(0,0,0,.12) 0 18px,transparent 18px 36px);z-index:-1;transform:translateX(var(--px,0))}
+.plan-card .eyebrow{color:#fff;opacity:.85}
+.price{display:flex;align-items:flex-start;gap:6px;margin:14px 0 6px;font-family:var(--fd);font-weight:900;line-height:.8}
+.price .cur{font-size:clamp(40px,7vw,80px);margin-top:.12em}
+.price .amt{font-size:clamp(84px,21vw,280px);letter-spacing:-.02em}
+.price .per{font-size:clamp(22px,4vw,44px);align-self:flex-end;margin-bottom:.25em;text-transform:uppercase}
+.plan-card ul{list-style:none;display:grid;gap:10px;margin:22px 0 28px;font-weight:600}
+.plan-card li{display:flex;gap:10px;align-items:flex-start}
+.plan-card li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%23E3211B' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.plan-card .btn-wa{background:var(--negro);color:#fff;box-shadow:none}
+.plan-card .btn-wa svg{color:var(--lima)}
+.plan-side{display:grid;gap:16px;margin-top:18px}
+.pay{display:flex;flex-wrap:wrap;gap:8px}
+.pay span{font-size:13px;font-weight:700;padding:8px 12px;border-radius:99px;border:1px solid var(--linea);color:#d9d7d2}
+@media (min-width:1000px){.plan-card{padding:56px 60px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}.plan-card ul{margin-top:0}}
+
+/* ---------- Opiniones ---------- */
+.reviews{display:grid;gap:16px}
+.score{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.score .big{font-family:var(--fd);font-weight:900;font-size:clamp(110px,20vw,200px);line-height:.8;color:var(--lima)}
+.stars{display:flex;gap:3px;color:var(--pend)}
+.stars svg{width:22px;height:22px}
+.score small{display:block;color:var(--gris);font-weight:600;margin-top:6px}
+.quote{border-left:3px solid var(--rojo);padding:6px 0 6px 20px}
+.quote q{display:block;font-family:var(--fd);font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1;text-transform:uppercase;quotes:"“" "”"}
+.quote span{display:block;margin-top:10px;color:var(--gris);font-size:14px;font-weight:600}
+@media (min-width:900px){.reviews{grid-template-columns:1fr 1fr 1fr;align-items:center;gap:40px}}
+
+/* ---------- Contacto ---------- */
+.contact{background:var(--carbon)}
+.c-grid{display:grid;gap:22px}
+.wa-box{border-radius:24px;background:var(--negro);border:1px solid var(--linea);padding:26px}
+.wa-box h3{font-family:var(--fd);font-weight:900;font-size:40px;text-transform:uppercase;line-height:.95}
+.wa-box p.s{color:var(--gris);margin:8px 0 20px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;height:42px;padding:0 15px;border-radius:99px;border:1px solid rgba(244,242,236,.22);font-weight:700;font-size:14.5px;transition:.2s}
+.chips input:checked+span{background:var(--lima);color:var(--negro);border-color:var(--lima)}
+.chips input:focus-visible+span{outline:3px solid var(--lima);outline-offset:2px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:13px;font-weight:700;color:#cfcdc8}
+.field input,.field textarea{font:inherit;font-size:16px;color:var(--hueso);background:var(--carbon2);border:1px solid rgba(244,242,236,.16);border-radius:12px;padding:13px 14px;width:100%}
+.field textarea{min-height:92px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--lima)}
+.preview{font-size:13.5px;color:var(--gris);background:rgba(148,224,58,.06);border:1px solid rgba(148,224,58,.2);border-radius:12px;padding:12px 14px;margin-bottom:16px;white-space:pre-wrap}
+.preview b{color:var(--lima);display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
+.wa-box .btn{width:100%}
+.info{display:grid;gap:12px}
+.map{border-radius:24px;overflow:hidden;border:1px solid var(--linea);aspect-ratio:4/3;background:#222}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(.3) contrast(1.05)}
+.rows{display:grid;gap:2px;border-radius:18px;overflow:hidden}
+.rows a,.rows div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;background:var(--negro);text-decoration:none;font-weight:700}
+.rows small{color:var(--gris);font-weight:600;font-size:13px}
+.rows a:hover{background:#18181a}
+.rows .v{text-align:right}
+@media (min-width:1000px){.c-grid{grid-template-columns:1fr 1fr;gap:40px}}
+
+/* ---------- Footer ---------- */
+footer{padding:80px 0 calc(120px + var(--safe-b));border-top:1px solid var(--linea)}
+.foot-big{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:clamp(64px,17vw,230px);line-height:.82;letter-spacing:-.01em}
+.foot-big i{font-style:normal;color:var(--rojo)}
+.foot-grid{display:grid;gap:30px;margin-top:40px;font-size:14.5px;color:var(--gris)}
+.foot-grid h4{color:#fff;font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+.foot-grid ul{list-style:none;display:grid;gap:8px}
+.foot-grid a{text-decoration:none}.foot-grid a:hover{color:#fff}
+.demo-note{margin-top:40px;font-size:13px;color:#77767c;border-top:1px solid var(--linea);padding-top:20px}
+.pend-list{list-style:none;display:grid;gap:8px}
+.pend-list li{display:flex;gap:8px}
+.pend-list li::before{content:"";flex:none;width:8px;height:8px;margin-top:7px;background:var(--pend);transform:rotate(45deg)}
+@media (min-width:900px){.foot-grid{grid-template-columns:1fr 1fr 1.6fr}}
+
+/* ---------- Barra móvil + FAB ---------- */
+.mbar{position:fixed;left:10px;right:10px;bottom:calc(10px + var(--safe-b));z-index:80;display:grid;grid-template-columns:1fr auto;gap:8px;transform:translateY(140%);transition:transform .5s var(--ease)}
+.mbar.show{transform:none}
+.mbar .btn{height:56px;border-radius:14px}
+.mbar .call{width:56px;padding:0;background:var(--carbon2);color:#fff;border:1px solid var(--linea)}
+@media (min-width:1000px){
+  .mbar{left:auto;right:28px;bottom:28px;grid-template-columns:auto}
+  .mbar .call{display:none}
+  .mbar .btn-wa{border-radius:99px;padding:0 24px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  [data-r]{opacity:1;transform:none;clip-path:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <a class="brand" href="#inicio" aria-label="MegaStrong Fitness, sede Uno: inicio">
+    <svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#E3211B" stroke-width="3.2" stroke-dasharray="86 21" transform="rotate(-60 20 20)"/><path d="M15 11.5a2.3 2.3 0 1 0 0 .1M25 11.5a2.3 2.3 0 1 0 0 .1M12 15h6l-.6 7h-1.2l-.6 7h-1.4l-.6-7h-1.2zM22 15h6l-.6 7h-1.2l-.6 7h-1.4l-.6-7h-1.2z" fill="#E3211B"/></svg>
+    <span><b><i>MEGA</i> STRONG</b><small>SEDE UNO · GRAL. FLORES</small></span>
+  </a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#entrada">Entrada</a><a href="#espacios">Espacios</a><a href="#actividades">Actividades</a><a href="#horarios">Horarios</a><a href="#plan">Plan anual</a><a href="#contacto">Contacto</a>
+  </nav>
+  <a class="btn btn-wa" data-wa="Hola MegaStrong Uno! Quiero hacer una consulta." href="https://wa.me/59898494982" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3z"/></svg><span>WhatsApp</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="sheet" aria-label="Abrir menú"><i></i></button>
+</header>
+
+<nav class="sheet" id="sheet" aria-label="Menú">
+  <a href="#entrada"><small>01</small>Entrada</a>
+  <a href="#espacios"><small>02</small>Espacios</a>
+  <a href="#actividades"><small>03</small>Actividades</a>
+  <a href="#horarios"><small>04</small>Horarios</a>
+  <a href="#plan"><small>05</small>Plan anual</a>
+  <a href="#contacto"><small>06</small>Contacto</a>
+</nav>
+
+<nav class="rail" aria-label="Recorrido">
+  <a href="#inicio" data-s="inicio"><span>Fachada</span><i></i></a>
+  <a href="#entrada" data-s="entrada"><span>Entrada</span><i></i></a>
+  <a href="#espacios" data-s="espacios"><span>Espacios</span><i></i></a>
+  <a href="#actividades" data-s="actividades"><span>Actividades</span><i></i></a>
+  <a href="#horarios" data-s="horarios"><span>Horarios</span><i></i></a>
+  <a href="#plan" data-s="plan"><span>Plan anual</span><i></i></a>
+  <a href="#opiniones" data-s="opiniones"><span>Opiniones</span><i></i></a>
+  <a href="#contacto" data-s="contacto"><span>Contacto</span><i></i></a>
+</nav>
+
+<main id="contenido">
+
+<!-- ================= HERO: de la vereda a la sala ================= -->
+<section class="hero" id="inicio" aria-label="Portada">
+  <div class="pin">
+    <!-- Interior (aparece al cruzar la puerta) -->
+    <div class="scene interior" aria-hidden="true">
+      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="ifloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1b1e"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient>
+          <radialGradient id="iglow" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="ilime" x1="0" x2="1"><stop offset="0" stop-color="#6fb71e"/><stop offset=".5" stop-color="#94E03A"/><stop offset="1" stop-color="#6fb71e"/></linearGradient>
+          <filter id="ib" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+        </defs>
+        <rect width="1600" height="1000" fill="#0b0b0d"/>
+        <!-- techo -->
+        <polygon points="0,0 1600,0 1160,270 440,270" fill="#111114"/>
+        <g fill="#fff" opacity=".9">
+          <polygon points="560,0 640,0 700,270 690,270"/>
+          <polygon points="960,0 1040,0 910,270 900,270"/>
+          <polygon points="770,0 830,0 804,270 796,270"/>
+        </g>
+        <g fill="#fff" opacity=".35" filter="url(#ib)">
+          <polygon points="540,0 660,0 705,270 685,270"/><polygon points="940,0 1060,0 915,270 895,270"/>
+        </g>
+        <!-- paredes laterales -->
+        <polygon points="0,0 440,270 440,640 0,1000" fill="#161619"/>
+        <polygon points="1600,0 1160,270 1160,640 1600,1000" fill="#161619"/>
+        <polygon points="0,90 440,300 440,360 0,250" fill="url(#ilime)" opacity=".95"/>
+        <polygon points="1600,90 1160,300 1160,360 1600,250" fill="url(#ilime)" opacity=".95"/>
+        <!-- espejos -->
+        <polygon points="40,330 400,410 400,600 40,760" fill="#24272b" opacity=".8"/>
+        <polygon points="1560,330 1200,410 1200,600 1560,760" fill="#24272b" opacity=".8"/>
+        <!-- pared del fondo -->
+        <rect x="440" y="270" width="720" height="370" fill="#2a2a2e"/>
+        <rect x="440" y="270" width="720" height="70" fill="url(#ilime)"/>
+        <text x="830" y="525" text-anchor="middle" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="150" fill="#E3211B" textLength="380" lengthAdjust="spacingAndGlyphs">MEGA</text>
+        <circle cx="535" cy="478" r="58" fill="none" stroke="#E3211B" stroke-width="9" stroke-dasharray="290 74" transform="rotate(-60 535 478)"/>
+        <rect width="1600" height="1000" fill="url(#iglow)"/>
+        <!-- piso -->
+        <polygon points="440,640 1160,640 1600,1000 0,1000" fill="url(#ifloor)"/>
+        <g stroke="#26262a" stroke-width="2">
+          <line x1="800" y1="640" x2="800" y2="1000"/><line x1="680" y1="640" x2="400" y2="1000"/><line x1="920" y1="640" x2="1200" y2="1000"/>
+          <line x1="560" y1="640" x2="0" y2="1000"/><line x1="1040" y1="640" x2="1600" y2="1000"/>
+          <line x1="380" y1="700" x2="1220" y2="700"/><line x1="280" y1="780" x2="1320" y2="780"/><line x1="140" y1="890" x2="1460" y2="890"/>
+        </g>
+        <!-- máquinas rojas, izquierda -->
+        <g fill="none" stroke="#E3211B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M150 960V560h170v400M150 600h170M235 600v170"/>
+          <path d="M200 770h70v60h-70z" fill="#E3211B"/>
+          <path d="M370 860V600h110v260M370 640h110M425 640v120"/>
+        </g>
+        <g fill="#2f2f33"><rect x="120" y="940" width="230" height="22" rx="6"/><rect x="350" y="850" width="150" height="16" rx="5"/></g>
+        <!-- cintas, derecha -->
+        <g fill="none" stroke="#E3211B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1490 960l-190-40M1300 920l-30-200h-50M1490 960l10-60"/>
+          <path d="M1190 820l-130-26M1060 794l-20-140h-36M1190 820l6-40"/>
+        </g>
+        <g fill="#2f2f33"><polygon points="1300,925 1500,965 1500,985 1300,945"/><polygon points="1060,798 1195,825 1195,838 1060,811"/></g>
+        <!-- rack central fondo -->
+        <g stroke="#E3211B" stroke-width="8" fill="none"><path d="M700 640V470M900 640V470M690 520h220"/></g>
+        <g fill="#E3211B"><rect x="676" y="505" width="20" height="30" rx="4"/><rect x="904" y="505" width="20" height="30" rx="4"/></g>
+      </svg>
+    </div>
+
+    <!-- Fachada nocturna -->
+    <div class="scene facade" aria-hidden="true">
+      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050507"/><stop offset=".55" stop-color="#120c12"/><stop offset="1" stop-color="#2a1216"/></linearGradient>
+          <linearGradient id="lime" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6ec4c"/><stop offset="1" stop-color="#78c41f"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a1c"/><stop offset="1" stop-color="#121a0c"/></linearGradient>
+          <radialGradient id="dglow" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#fff6d8"/><stop offset=".55" stop-color="#e6ffbf" stop-opacity=".6"/><stop offset="1" stop-color="#94E03A" stop-opacity="0"/></radialGradient>
+          <filter id="blur30" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="30"/></filter>
+          <pattern id="reja" width="22" height="10" patternUnits="userSpaceOnUse"><rect width="3" height="10" fill="#5a5d60" opacity=".55"/></pattern>
+        </defs>
+        <rect width="1600" height="1000" fill="url(#sky)"/>
+        <!-- edificios vecinos -->
+        <rect x="-10" y="260" width="160" height="760" fill="#0d0d10"/>
+        <rect x="1450" y="200" width="170" height="820" fill="#0d0d10"/>
+        <g fill="#f3c56b" opacity=".5"><rect x="30" y="320" width="50" height="60"/><rect x="1490" y="300" width="50" height="60"/><rect x="1530" y="430" width="50" height="60" opacity=".5"/></g>
+        <!-- edificio -->
+        <rect x="140" y="80" width="1320" height="500" fill="#28231f"/>
+        <rect x="130" y="70" width="1340" height="26" fill="#3a332c"/>
+        <g id="wins">
+          <g fill="#14110e">
+            <rect x="200" y="150" width="140" height="160"/><rect x="420" y="150" width="140" height="160"/><rect x="640" y="150" width="140" height="160"/><rect x="820" y="150" width="140" height="160"/><rect x="1040" y="150" width="140" height="160"/><rect x="1260" y="150" width="140" height="160"/>
+            <rect x="200" y="370" width="140" height="150"/><rect x="420" y="370" width="140" height="150"/><rect x="640" y="370" width="140" height="150"/><rect x="820" y="370" width="140" height="150"/><rect x="1040" y="370" width="140" height="150"/><rect x="1260" y="370" width="140" height="150"/>
+          </g>
+          <g fill="#f3c56b"><rect x="420" y="150" width="140" height="160" opacity=".75"/><rect x="1040" y="370" width="140" height="150" opacity=".6"/><rect x="200" y="370" width="140" height="150" opacity=".35"/><rect x="1260" y="150" width="140" height="160" opacity=".45"/></g>
+          <g stroke="#3e3730" stroke-width="6" fill="none"><path d="M190 312h160M410 312h160M630 312h160M810 312h160M1030 312h160M1250 312h160"/><path d="M190 522h160M410 522h160M630 522h160M810 522h160M1030 522h160M1250 522h160"/></g>
+        </g>
+        <!-- resplandor del cartel -->
+        <rect x="140" y="560" width="1320" height="170" fill="#94E03A" opacity=".45" filter="url(#blur30)"/>
+        <!-- cartel vertical (celular) -->
+        <g class="sign-p">
+          <rect x="540" y="230" width="520" height="340" fill="#94E03A" opacity=".35" filter="url(#blur30)"/>
+          <rect x="560" y="250" width="480" height="320" rx="6" fill="url(#lime)"/>
+          <text x="800" y="305" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="30" letter-spacing="14" fill="#B5130E">GIMNASIO</text>
+          <text x="800" y="430" text-anchor="middle" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="140" fill="#E3211B" textLength="420" lengthAdjust="spacingAndGlyphs">MEGA</text>
+          <text x="800" y="550" text-anchor="middle" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="140" fill="#111" textLength="420" lengthAdjust="spacingAndGlyphs">STRONG</text>
+        </g>
+        <!-- banda lima -->
+        <rect x="140" y="580" width="1320" height="140" fill="url(#lime)"/>
+        <g class="sign-l">
+          <text x="800" y="612" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="24" letter-spacing="16" fill="#B5130E">GIMNASIO</text>
+          <text x="800" y="702" text-anchor="middle" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="92" textLength="760" lengthAdjust="spacingAndGlyphs"><tspan fill="#E3211B">MEGA</tspan><tspan fill="#111">STRONG</tspan></text>
+          <circle cx="1330" cy="650" r="44" fill="none" stroke="#E3211B" stroke-width="8" stroke-dasharray="220 56" transform="rotate(-60 1330 650)"/>
+          <circle cx="270" cy="650" r="44" fill="none" stroke="#E3211B" stroke-width="8" stroke-dasharray="220 56" transform="rotate(-60 270 650)"/>
+        </g>
+        <g class="sign-p"><text x="800" y="668" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="40" letter-spacing="4" fill="#111">GRAL. FLORES 3430</text></g>
+        <!-- planta baja -->
+        <rect x="140" y="720" width="1320" height="280" fill="#0f0f11"/>
+        <rect x="180" y="750" width="520" height="230" fill="url(#glass)"/>
+        <rect x="900" y="750" width="520" height="230" fill="url(#glass)"/>
+        <!-- máquinas vistas desde la vidriera -->
+        <g fill="none" stroke="#E3211B" stroke-width="10" stroke-linecap="round" opacity=".9">
+          <path d="M260 980V830h90v150M260 860h90"/><path d="M450 980V850h70v130M450 875h70"/><path d="M600 980l-40-120h-30"/>
+          <path d="M1000 980V840h90v140M1000 870h90"/><path d="M1200 980l40-110h30"/><path d="M1320 980V860h60v120"/>
+        </g>
+        <rect x="180" y="750" width="520" height="230" fill="url(#reja)"/>
+        <rect x="900" y="750" width="520" height="230" fill="url(#reja)"/>
+        <!-- puerta -->
+        <rect x="725" y="740" width="150" height="250" fill="#050506"/>
+        <rect x="735" y="752" width="130" height="238" fill="url(#dglow)"/>
+        <line x1="800" y1="752" x2="800" y2="990" stroke="#1a1a1c" stroke-width="4"/>
+        <!-- vereda -->
+        <rect x="0" y="988" width="1600" height="20" fill="#1c1c1f"/>
+        <rect x="560" y="986" width="480" height="6" fill="#94E03A" opacity=".35" filter="url(#blur30)"/>
+      </svg>
+    </div>
+
+    <div class="shade" aria-hidden="true"></div>
+    <div class="shade2" aria-hidden="true"></div>
+
+    <div class="hero-copy">
+      <div class="wrap">
+        <p class="eyebrow">MegaStrong Fitness · Sede Uno</p>
+        <h1><span class="l"><span>Acá no hay</span></span><span class="l"><span>excusas.</span></span></h1>
+        <p class="hero-sub">Un gimnasio grande, bien iluminado y con máquinas de primer nivel, sobre Av. General Flores 3430.</p>
+        <div class="hero-cta">
+          <a class="btn btn-wa" data-wa="Hola MegaStrong Uno! Quiero info para empezar a entrenar." href="https://wa.me/59898494982" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span class="lg">Escribinos por&nbsp;</span>WhatsApp</a>
+          <a class="btn btn-ghost" href="#horarios">Ver horarios</a>
+        </div>
+        <p class="status" id="status" role="status"><i></i><span>Lunes a viernes 6 a 23 h · Sábados 9 a 17 h</span></p>
+      </div>
+    </div>
+
+    <div class="inside" aria-hidden="true">
+      <div class="wrap">
+        <p class="eyebrow">Pasá, la puerta está abierta</p>
+        <p class="display">Te damos la bienvenida a <span>MegaStrong.</span></p>
+        <p>Seguí bajando y te mostramos la sede por dentro.</p>
+      </div>
+    </div>
+
+    <div class="cue" aria-hidden="true">Bajá para entrar<i></i></div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true"><div class="run" data-tape="-1"><b>Acá no hay excusas</b><b>Sede Uno</b><b>General Flores 3430</b><b>Lunes a viernes 6 a 23 h</b><b>Sábados 9 a 17 h</b><b>Acá no hay excusas</b><b>Sede Uno</b><b>General Flores 3430</b><b>Lunes a viernes 6 a 23 h</b><b>Sábados 9 a 17 h</b><b>Acá no hay excusas</b><b>Sede Uno</b></div></div>
+
+<!-- ================= 01 ENTRADA ================= -->
+<section class="blk entry" id="entrada">
+  <div class="wrap entry-grid">
+    <div class="scan" data-r>
+      <svg viewBox="0 0 600 750" aria-label="Molinete de acceso con reconocimiento facial" role="img">
+        <defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94E03A" stop-opacity="0"/><stop offset="1" stop-color="#94E03A" stop-opacity=".55"/></linearGradient></defs>
+        <!-- pantalla -->
+        <rect x="170" y="70" width="260" height="300" rx="22" fill="#0a0b0c" stroke="#3a3d42" stroke-width="6"/>
+        <circle cx="300" cy="180" r="48" fill="none" stroke="#cfcdc8" stroke-width="5" opacity=".7"/>
+        <path d="M215 330c12-60 58-86 85-86s73 26 85 86" fill="none" stroke="#cfcdc8" stroke-width="5" opacity=".7"/>
+        <g stroke="#94E03A" stroke-width="6" fill="none" stroke-linecap="round"><path d="M230 120v-24h24M370 120v-24h-24M230 250v24h24M370 250v24h-24"/></g>
+        <g class="line"><rect x="200" y="96" width="200" height="34" fill="url(#beam)"/><rect x="200" y="128" width="200" height="3" fill="#94E03A"/></g>
+        <g class="ok"><rect x="170" y="70" width="260" height="300" rx="22" fill="#94E03A" opacity=".14"/><rect x="215" y="388" width="170" height="40" rx="10" fill="#94E03A"/><text x="300" y="416" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="20" fill="#0B0B0C">ACCESO OK</text></g>
+        <!-- poste del molinete -->
+        <rect x="270" y="440" width="60" height="260" rx="10" fill="#2a2c30"/>
+        <rect x="240" y="690" width="120" height="20" rx="6" fill="#1d1f22"/>
+        <circle cx="300" cy="560" r="26" fill="#3a3d42"/>
+        <g class="bars" stroke="#b9bcc0" stroke-width="12" stroke-linecap="round">
+          <line x1="300" y1="560" x2="490" y2="560"/>
+        </g>
+        <g stroke="#5a5d62" stroke-width="12" stroke-linecap="round"><line x1="300" y1="560" x2="220" y2="640"/></g>
+        <circle cx="300" cy="560" r="12" fill="#E3211B"/>
+      </svg>
+    </div>
+    <div>
+      <div class="sec-head">
+        <p class="num"><b>01</b> / La entrada</p>
+        <h2 class="h2" data-r="clip">Entrás <span class="r">con tu cara.</span></h2>
+        <p class="lead" data-r>El acceso es por reconocimiento facial. Te registrás una sola vez y después pasás directo, sin tarjeta ni llave.</p>
+      </div>
+      <ol class="steps">
+        <li data-r><div><b>Descargá la app y registrate</b><span>Se usa la aplicación “Quiero jugar, quiero entrenar”.</span></div></li>
+        <li data-r><div><b>Te sacamos una foto en la sede</b><span>La sincronizamos con el molinete de la entrada.</span></div></li>
+        <li data-r><div><b>Completás la ficha y abonás</b><span>Y empezás a entrenar en el momento.</span></div></li>
+      </ol>
+      <p class="pend" data-r>Pasos tomados de una historia destacada de Instagram de hace unos 4 años. Confirmar con la sede si siguen vigentes y el nombre exacto de la app.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 ESPACIOS (recorrido horizontal) ================= -->
+<section class="spaces" id="espacios" aria-label="Espacios de la sede">
+  <div class="pin">
+    <div class="spaces-head">
+      <div class="wrap">
+        <div>
+          <p class="num"><b>02</b> / Recorré la sede</p>
+          <h2 class="h2">Los <span class="r">espacios</span></h2>
+        </div>
+        <p class="count" aria-hidden="true"><b id="roomN">01</b> / 03</p>
+      </div>
+    </div>
+    <div class="track" id="track">
+      <article class="room">
+        <span class="tag">Foto real de la sede: pendiente</span><span class="idx" aria-hidden="true">01</span>
+        <svg class="art" viewBox="0 0 980 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="980" height="560" fill="#151518"/>
+          <rect y="0" width="980" height="90" fill="#94E03A" opacity=".9"/>
+          <rect y="90" width="980" height="10" fill="#6fb71e"/>
+          <polygon points="0,420 980,420 980,560 0,560" fill="#0f0f11"/>
+          <g fill="none" stroke="#E3211B" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M120 420V150h190v270M120 190h190M215 190v120"/><path d="M175 310h80v50h-80z" fill="#E3211B"/>
+            <path d="M400 420V200h150v220M400 240h150M475 240l60 90"/>
+            <path d="M640 420V170h220v250M640 210h220M700 330h100"/><path d="M750 210v120"/>
+          </g>
+          <g fill="#2e2e33"><rect x="90" y="410" width="250" height="18" rx="6"/><rect x="380" y="410" width="190" height="18" rx="6"/><rect x="610" y="410" width="280" height="18" rx="6"/></g>
+          <g fill="#3b3b42"><rect x="190" y="330" width="50" height="12"/><rect x="190" y="346" width="50" height="12"/><rect x="190" y="362" width="50" height="12"/></g>
+        </svg>
+        <div class="cap"><p class="display">Sala de máquinas</p><p>Mucha variedad de máquinas, importadas y en buen estado. Es lo que más destacan quienes entrenan acá.</p></div>
+      </article>
+      <article class="room">
+        <span class="tag">Foto real de la sede: pendiente</span><span class="idx" aria-hidden="true">02</span>
+        <svg class="art" viewBox="0 0 980 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="980" height="560" fill="#131316"/>
+          <rect x="0" y="80" width="980" height="220" fill="#1f2226"/>
+          <g fill="#2a2f36"><rect x="60" y="100" width="240" height="180"/><rect x="370" y="100" width="240" height="180"/><rect x="680" y="100" width="240" height="180"/></g>
+          <polygon points="0,400 980,400 980,560 0,560" fill="#0e0e10"/>
+          <g fill="none" stroke="#E3211B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M80 430l180-30M260 400l-30-150h-40M80 430l-10-40"/>
+            <path d="M390 430l180-30M570 400l-30-150h-40M390 430l-10-40"/>
+            <path d="M700 430l180-30M880 400l-30-150h-40M700 430l-10-40"/>
+          </g>
+          <g fill="#2e2e34"><polygon points="70,432 270,398 270,414 70,448"/><polygon points="380,432 580,398 580,414 380,448"/><polygon points="690,432 890,398 890,414 690,448"/></g>
+          <g fill="#94E03A"><rect x="176" y="240" width="40" height="18" rx="3"/><rect x="486" y="240" width="40" height="18" rx="3"/><rect x="796" y="240" width="40" height="18" rx="3"/></g>
+        </svg>
+        <div class="cap"><p class="display">Zona de cardio</p><p>Cintas para entrar en calor o hacer tu rutina de cardio dentro del mismo horario de sala.</p></div>
+      </article>
+      <article class="room">
+        <span class="tag">Foto real de la sede: pendiente</span><span class="idx" aria-hidden="true">03</span>
+        <svg class="art" viewBox="0 0 980 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><radialGradient id="spot" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+          <rect width="980" height="560" fill="#101012"/>
+          <g fill="#fff"><rect x="80" y="30" width="200" height="8" rx="4"/><rect x="390" y="30" width="200" height="8" rx="4"/><rect x="700" y="30" width="200" height="8" rx="4"/></g>
+          <rect width="980" height="560" fill="url(#spot)"/>
+          <polygon points="0,380 980,380 980,560 0,560" fill="#18181b"/>
+          <g stroke="#26262a" stroke-width="2"><line x1="0" y1="440" x2="980" y2="440"/><line x1="0" y1="500" x2="980" y2="500"/><line x1="245" y1="380" x2="245" y2="560"/><line x1="490" y1="380" x2="490" y2="560"/><line x1="735" y1="380" x2="735" y2="560"/></g>
+          <g fill="none" stroke="#94E03A" stroke-width="10" stroke-linecap="round" opacity=".9">
+            <path d="M600 220a70 70 0 0 1 0 100"/><path d="M640 190a120 120 0 0 1 0 160"/><path d="M680 160a170 170 0 0 1 0 220"/>
+          </g>
+          <rect x="470" y="200" width="90" height="140" rx="12" fill="#232327"/>
+          <circle cx="515" cy="300" r="26" fill="#0b0b0c" stroke="#E3211B" stroke-width="6"/><circle cx="515" cy="235" r="14" fill="#0b0b0c" stroke="#E3211B" stroke-width="5"/>
+          <text x="140" y="300" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="130" fill="#E3211B" opacity=".18">MEGA</text>
+        </svg>
+        <div class="cap"><p class="display">Amplia y con luz</p><p>Un local grande y bien iluminado, con música para entrenar y un equipo atento en la sala.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="tape lime" aria-hidden="true"><div class="run" data-tape="1"><b>Musculación</b><b>Cardio</b><b>Entrenamiento personalizado</b><b>Reconocimiento facial</b><b>Musculación</b><b>Cardio</b><b>Entrenamiento personalizado</b><b>Reconocimiento facial</b><b>Musculación</b><b>Cardio</b></div></div>
+
+<!-- ================= 03 ACTIVIDADES ================= -->
+<section class="blk" id="actividades">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="num"><b>03</b> / Qué podés hacer</p>
+      <h2 class="h2" data-r="clip">Activi<span class="r">dades</span></h2>
+      <p class="lead" data-r>Lo que confirmamos para la sede Uno. Consultá cada una directo por WhatsApp.</p>
+    </div>
+    <div class="acts">
+      <article class="act" data-r>
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12v8M8 9v14M24 9v14M28 12v8M8 16h16"/></svg></div>
+        <h3>Muscu&shy;lación</h3>
+        <p>Acceso a la sala de máquinas en todo el horario de apertura, a tu ritmo.</p>
+        <div class="when"><span>L a V 6–23 · S 9–17</span><a data-wa="Hola MegaStrong Uno! Quiero info sobre musculación." href="https://wa.me/59898494982" target="_blank" rel="noopener">Consultar →</a></div>
+      </article>
+      <article class="act" data-r>
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h6l3-7 5 14 3-7h9"/></svg></div>
+        <h3>Cardio</h3>
+        <p>Cintas para sumar trabajo cardiovascular antes o después de tu rutina.</p>
+        <div class="when"><span>Mismo horario de sala</span><a data-wa="Hola MegaStrong Uno! Quiero info sobre la zona de cardio." href="https://wa.me/59898494982" target="_blank" rel="noopener">Consultar →</a></div>
+      </article>
+      <article class="act" data-r>
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="4"/><path d="M4 27c0-5 3.6-8 8-8s8 3 8 8M22 14l3 3 5-6"/></svg></div>
+        <h3>Persona<h3>Persona&shy;lizado</h3>shy;lizado</h3>
+        <p>Entrenamientos personalizados con coach en la sede, buscando cambios reales y funcionales.</p>
+        <div class="when"><span>Cupos y precio a consultar</span><a data-wa="Hola MegaStrong Uno! Quiero info sobre entrenamiento personalizado." href="https://wa.me/59898494982" target="_blank" rel="noopener">Consultar →</a></div>
+      </article>
+      <article class="act pending" data-r>
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="16" cy="16" r="12"/><path d="M16 10v7M16 22v.5"/></svg></div>
+        <h3>Clases grupales</h3>
+        <p>No encontramos una grilla de clases publicada para la sede Uno.</p>
+        <div class="when"><span class="pend" style="padding:6px 10px">Confirmar si hay clases y sus horarios</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 HORARIOS ================= -->
+<section class="blk hours" id="horarios">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="num"><b>04</b> / Cuándo venir</p>
+      <h2 class="h2" data-r="clip">Hora<span class="r">rios</span></h2>
+      <p class="lead" data-r>Abrimos temprano y cerramos tarde para que entrenes antes o después de trabajar.</p>
+    </div>
+    <div class="axis" aria-hidden="true"><span></span><div><span>0 h</span><span>6</span><span>12</span><span>18</span><span>24 h</span></div></div>
+    <div class="sched" id="sched" data-r>
+      <div class="day" data-days="1,2,3,4,5"><p class="d">Lun–Vie<small>Lunes a viernes</small></p><div class="bar"><div class="open" style="--a:6;--b:23">06:00 – 23:00</div></div></div>
+      <div class="day" data-days="6"><p class="d">Sábado<small>Sábados</small></p><div class="bar"><div class="open" style="--a:9;--b:17">09:00 – 17:00</div></div></div>
+      <div class="day" data-days="0"><p class="d">Domingo<small>Domingos</small></p><div class="bar"><span class="none">Sin horario publicado: a confirmar</span></div></div>
+    </div>
+    <div class="hours-foot">
+      <p class="pend" data-r>Horarios tomados del perfil de Instagram de la sede. Feriados y domingos: confirmar con la sede.</p>
+      <a class="btn btn-ghost" data-wa="Hola MegaStrong Uno! Quería consultar por los horarios." href="https://wa.me/59898494982" target="_blank" rel="noopener">Consultar un horario</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 PLAN ANUAL ================= -->
+<section class="blk plan" id="plan">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="num"><b>05</b> / Plan anual</p>
+    </div>
+    <div class="plan-card" data-r>
+      <div>
+        <p class="eyebrow">Entrená todo el año</p>
+        <p class="price" aria-label="1.500 pesos por mes"><span class="cur">$</span><span class="amt">1.500</span><span class="per">/mes</span></p>
+        <p style="font-weight:700;font-size:18px">Plan anual de $18.000 en 12 cuotas sin interés.</p>
+      </div>
+      <div>
+        <ul>
+          <li>Matrícula 100% bonificada</li>
+          <li>Acceso al gimnasio durante todo el año</li>
+          <li>Equipamiento de primer nivel</li>
+        </ul>
+        <a class="btn btn-wa" data-wa="Hola MegaStrong Uno! Quiero info sobre el plan anual de $1.500 por mes." href="https://wa.me/59898494982" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Quiero el plan anual</a>
+      </div>
+    </div>
+    <div class="plan-side">
+      <div class="pay" data-r><span>Tarjeta de crédito</span><span>Tarjeta de débito</span><span>Pago con el celular (NFC)</span></div>
+      <p class="pend" data-r>Promo publicada en Instagram en noviembre y diciembre de 2026. Confirmar vigencia, si incluye otras sedes y los precios de planes mensuales (no están publicados).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 OPINIONES ================= -->
+<section class="blk" id="opiniones" style="padding-top:40px">
+  <div class="wrap reviews">
+    <div class="score" data-r>
+      <span class="big">4,8</span>
+      <div>
+        <div class="stars" aria-label="4,8 de 5 estrellas"><svg viewBox="0 0 24 24" fill="currentColor"><path id="st" d="M12 2l3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.6 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><use href="#st"/></svg></div>
+        <small>390 reseñas en Google</small>
+      </div>
+    </div>
+    <blockquote class="quote" data-r><q>Un templo.</q><span>Rodrigo · reseña en Google</span></blockquote>
+    <blockquote class="quote" data-r><q>Las máquinas son de primer nivel.</q><span>Jmc 227 · reseña en Google</span></blockquote>
+  </div>
+</section>
+
+<!-- ================= 07 CONTACTO ================= -->
+<section class="blk contact" id="contacto">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="num"><b>06</b> / Vení a entrenar</p>
+      <h2 class="h2" data-r="clip">Te espe<span class="r">ramos</span></h2>
+    </div>
+    <div class="c-grid">
+      <form class="wa-box" id="waForm" data-r>
+        <h3>Escribinos por WhatsApp</h3>
+        <p class="s">Elegí qué querés consultar y te armamos el mensaje. Se abre WhatsApp para que lo envíes vos.</p>
+        <fieldset style="border:0">
+          <legend class="field" style="font-size:13px;font-weight:700;color:#cfcdc8;margin-bottom:8px">Quiero consultar por</legend>
+          <div class="chips">
+            <label><input type="radio" name="tema" value="el plan anual" checked><span>Plan anual</span></label>
+            <label><input type="radio" name="tema" value="cómo inscribirme"><span>Inscripción</span></label>
+            <label><input type="radio" name="tema" value="entrenamiento personalizado"><span>Personalizado</span></label>
+            <label><input type="radio" name="tema" value="los horarios"><span>Horarios</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="nom">Tu nombre (opcional)</label><input id="nom" name="nom" autocomplete="given-name" placeholder="Ej.: Martina"></div>
+        <div class="field"><label for="msg">Algo más (opcional)</label><textarea id="msg" name="msg" placeholder="Ej.: ¿Puedo ir a conocer la sala antes?"></textarea></div>
+        <div class="preview" aria-live="polite"><b>Mensaje</b><span id="pv"></span></div>
+        <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Abrir WhatsApp</button>
+      </form>
+      <div class="info">
+        <div class="map" data-r="wipe"><iframe title="Mapa: MegaStrong Fitness, Av. General Flores 3430" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Gimnasio%20MegaStrong%20Fitness%2C%20Av.%20General%20Flores%203430%2C%20Montevideo&z=16&output=embed"></iframe></div>
+        <div class="rows" data-r>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=-34.8653411,-56.1699295" target="_blank" rel="noopener"><span>Av. General Flores 3430<br><small>Montevideo · Cómo llegar</small></span><span class="v">↗</span></a>
+          <a href="https://wa.me/59898494982" data-wa="Hola MegaStrong Uno! Quiero hacer una consulta." target="_blank" rel="noopener"><span>WhatsApp<br><small>098 494 982</small></span><span class="v">↗</span></a>
+          <a href="tel:+59822045827"><span>Teléfono<br><small>2204 5827</small></span><span class="v">↗</span></a>
+          <a href="mailto:megastrongfit@gmail.com"><span>Correo<br><small>megastrongfit@gmail.com</small></span><span class="v">↗</span></a>
+          <a href="https://www.instagram.com/megastrong_uno/" target="_blank" rel="noopener"><span>Instagram<br><small>@megastrong_uno</small></span><span class="v">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-big" aria-hidden="true"><i>Mega</i><br>Strong</p>
+    <div class="foot-grid">
+      <div>
+        <h4>Sede Uno</h4>
+        <ul><li>Av. General Flores 3430, Montevideo</li><li>Lunes a viernes 06:00 a 23:00</li><li>Sábados 09:00 a 17:00</li></ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul><li><a href="https://wa.me/59898494982" target="_blank" rel="noopener">WhatsApp 098 494 982</a></li><li><a href="tel:+59822045827">Tel. 2204 5827</a></li><li><a href="https://www.instagram.com/megastrong_uno/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/GimnasioMegaStrongFitness" target="_blank" rel="noopener">Facebook</a></li></ul>
+      </div>
+      <div>
+        <h4 style="color:var(--pend)">Pendiente para la versión final</h4>
+        <ul class="pend-list">
+          <li>Logo en alta calidad (vectorial o PNG con fondo transparente).</li>
+          <li>Fotos reales de la sede (fachada, sala de máquinas, cardio) para reemplazar las ilustraciones.</li>
+          <li>Grilla de clases grupales, si las hay.</li>
+          <li>Precios de planes mensuales y vigencia de la promo anual.</li>
+          <li>Horario de domingos y feriados.</li>
+          <li>Confirmar el proceso de inscripción y el nombre de la app.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="demo-note">Demo de página de inicio preparada por Digital Builders como propuesta para MegaStrong Fitness. No es el sitio oficial. Datos tomados del Instagram, Facebook y la ficha de Google de la sede Uno (diciembre de 2026).</p>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn btn-wa" data-wa="Hola MegaStrong Uno! Quiero hacer una consulta." href="https://wa.me/59898494982" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="btn call" href="tel:+59822045827" aria-label="Llamar al 2204 5827"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="i-wa" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3z"/></defs></svg>
+
+<script>
+(() => {
+  const WA = '59898494982';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Enlaces de WhatsApp con mensaje prearmado
+  $$('[data-wa]').forEach(a => a.href = `https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.wa)}`);
+
+  // Hora en Montevideo
+  function mvd() {
+    const p = new Intl.DateTimeFormat('en-US', {timeZone:'America/Montevideo', weekday:'short', hour:'numeric', minute:'numeric', hour12:false}).formatToParts(new Date());
+    const g = t => p.find(x => x.type === t).value;
+    const d = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'));
+    return {d, h: (+g('hour') % 24) + (+g('minute')) / 60};
+  }
+  const now = mvd();
+  const H = {1:[6,23],2:[6,23],3:[6,23],4:[6,23],5:[6,23],6:[9,17]};
+  const st = $('#status');
+  const today = H[now.d];
+  const fmt = h => String(h).padStart(2,'0') + ':00';
+  if (today && now.h >= today[0] && now.h < today[1]) {
+    st.querySelector('span').textContent = `Abierto ahora · cierra a las ${fmt(today[1])}`;
+  } else {
+    st.classList.add('closed');
+    let nd = now.d, txt = '';
+    for (let i = 0; i < 7; i++) {
+      const dd = (now.d + i) % 7, hh = H[dd];
+      if (!hh) continue;
+      if (i === 0 && now.h < hh[0]) { txt = `hoy a las ${fmt(hh[0])}`; break; }
+      if (i > 0) { txt = (i === 1 ? 'mañana' : ['el domingo','el lunes','el martes','el miércoles','el jueves','el viernes','el sábado'][dd]) + ` a las ${fmt(hh[0])}`; break; }
+    }
+    st.querySelector('span').textContent = `Cerrado ahora · abre ${txt}`;
+  }
+  // Día de hoy en la grilla + marcador de hora
+  $$('.day').forEach(r => {
+    if (r.dataset.days.split(',').map(Number).includes(now.d)) {
+      r.classList.add('today');
+      const n = document.createElement('i'); n.className = 'now'; n.style.setProperty('--n', now.h.toFixed(2));
+      n.title = 'Ahora'; r.querySelector('.bar').appendChild(n);
+      r.querySelector('.d small').textContent = 'Hoy';
+    }
+  });
+
+  // Menú móvil
+  const mb = $('.menu-btn');
+  const toggle = (open) => { document.body.classList.toggle('menu-open', open); mb.setAttribute('aria-expanded', open); mb.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); };
+  mb.addEventListener('click', () => toggle(!document.body.classList.contains('menu-open')));
+  $$('.sheet a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+
+  // Reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -12% 0px'});
+  $$('[data-r], .scan').forEach(el => io.observe(el));
+
+  // Formulario de WhatsApp
+  const f = $('#waForm'), pv = $('#pv');
+  const build = () => {
+    const tema = f.tema.value, nom = f.nom.value.trim(), msg = f.msg.value.trim();
+    return `Hola MegaStrong Uno!${nom ? ' Soy ' + nom + '.' : ''} Quería consultar por ${tema}.${msg ? ' ' + msg : ''}`;
+  };
+  const upd = () => pv.textContent = build();
+  f.addEventListener('input', upd); f.addEventListener('change', upd); upd();
+  f.addEventListener('submit', e => { e.preventDefault(); window.open(`https://wa.me/${WA}?text=${encodeURIComponent(build())}`, '_blank', 'noopener'); });
+
+  // ---------- Animaciones ligadas al scroll ----------
+  const top = $('#top'), prog = $('.progress'), mbar = $('#mbar'), rail = $('.rail');
+  const hero = $('.hero'), facade = $('.facade'), interior = $('.interior'), copy = $('.hero-copy'), inside = $('.inside'), shade = $('.shade'), shade2 = $('.shade2'), cue = $('.cue');
+  const spaces = $('.spaces'), track = $('#track'), rooms = $$('.room'), roomN = $('#roomN');
+  const tapes = $$('[data-tape]'), planCard = $('.plan-card');
+  const secs = $$('.rail a').map(a => [a, document.getElementById(a.dataset.s)]);
+  const navs = $$('.nav a').map(a => [a, document.querySelector(a.getAttribute('href'))]);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ss = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  let vh = innerHeight, geo = {};
+  const measure = () => {
+    vh = innerHeight;
+    geo.heroTop = hero.offsetTop; geo.heroH = hero.offsetHeight;
+    geo.spTop = spaces.offsetTop; geo.spH = spaces.offsetHeight;
+    geo.trackW = track.scrollWidth; geo.docH = document.documentElement.scrollHeight;
+    geo.tapes = tapes.map(t => t.parentElement.offsetTop);
+    geo.plan = planCard.getBoundingClientRect().top + scrollY;
+  };
+  let lastN = '';
+  const frame = () => {
+    ticking = false;
+    const y = scrollY;
+    prog.style.setProperty('--sp', clamp(y / (geo.docH - vh)).toFixed(4));
+    top.classList.toggle('solid', y > geo.heroTop + geo.heroH - vh - 40);
+    const pastHero = y > vh * .6;
+    mbar.classList.toggle('show', pastHero);
+    rail.classList.toggle('show', y > 40);
+
+    // Hero: de la vereda a la sala
+    if (!reduce && y < geo.heroTop + geo.heroH) {
+      const p = clamp((y - geo.heroTop) / (geo.heroH - vh));
+      const z = ss(0, .8, p);
+      const sh = innerHeight > innerWidth ? -z * .3 * vh : 0;
+      facade.style.transform = `translate3d(0,${sh}px,0) scale(${1 + z * z * 7})`;
+      facade.style.opacity = 1 - ss(.5, .74, p);
+      interior.style.opacity = ss(.48, .76, p);
+      interior.style.transform = `scale(${1.35 - .35 * ss(.48, 1, p)})`;
+      copy.style.opacity = 1 - ss(.02, .22, p);
+      copy.style.transform = `translate3d(0,${-p * 160}px,0)`;
+      cue.style.opacity = 1 - ss(0, .08, p);
+      shade.style.opacity = 1 - ss(.2, .5, p);
+      shade2.style.opacity = ss(.7, .9, p);
+      inside.style.opacity = ss(.76, .92, p);
+      inside.style.transform = `translate3d(0,${(1 - ss(.76, .95, p)) * 40}px,0)`;
+    }
+    // Espacios: recorrido horizontal
+    if (y > geo.spTop - vh && y < geo.spTop + geo.spH) {
+      const p = clamp((clamp((y - geo.spTop) / (geo.spH - vh)) - .08) / .84);
+      const max = geo.trackW - innerWidth;
+      track.style.transform = `translate3d(${-p * max}px,0,0)`;
+      const n = String(Math.min(rooms.length, Math.floor(p * rooms.length * .999) + 1)).padStart(2, '0');
+      if (n !== lastN) { roomN.textContent = n; lastN = n; }
+      rooms.forEach((r, i) => { const c = i / (rooms.length - 1); r.style.setProperty('--v', (1 - Math.min(1, Math.abs(p - c) * 2)).toFixed(3)); });
+    }
+    // Cintas
+    tapes.forEach((t, i) => { const d = (y - geo.tapes[i] + vh) * .35 * t.dataset.tape; t.style.setProperty('--tx', `${(d % 600) - 300}px`); });
+    planCard.style.setProperty('--px', `${((y - geo.plan) * .15) % 51}px`);
+    // Secciones activas
+    const mid = y + vh * .45;
+    secs.forEach(([a, s]) => a.classList.toggle('on', s.offsetTop <= mid && s.offsetTop + s.offsetHeight > mid));
+    navs.forEach(([a, s]) => a.classList.toggle('on', s.offsetTop <= mid && s.offsetTop + s.offsetHeight > mid));
+  };
+  let ticking = false;
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', onScroll, {passive:true});
+  let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { measure(); frame(); }, 120); });
+  measure(); frame();
+  document.fonts && document.fonts.ready.then(() => { measure(); frame(); });
+  addEventListener('load', () => { measure(); frame(); });
+
+  // Anclas: scroll suave respetando el recorrido
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); if (id.length < 2) return;
+    const t = document.querySelector(id); if (!t) return;
+    e.preventDefault();
+    let yy = t.offsetTop - (id === '#inicio' || id === '#espacios' ? 0 : 70);
+    if (id === '#inicio') yy = 0;
+    scrollTo({top: yy, behavior: reduce ? 'auto' : 'smooth'});
+    history.replaceState(null, '', id);
+  }));
+})();
+</script>
+</body>
+</html>
