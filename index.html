@@ -387,6 +387,18 @@ footer{padding:80px 0 calc(120px + var(--safe-b));border-top:1px solid var(--lin
 .bar{height:40px}
 footer{padding-bottom:calc(60px + var(--safe-b))}
 
+/* Menú celular: ítems más espaciados */
+.sheet{justify-content:space-between;padding:calc(84px + 2vh) 24px calc(28px + var(--safe-b))}
+.sheet .items{display:flex;flex-direction:column;justify-content:center;flex:1}
+.sheet .items a{padding:clamp(10px,2.1vh,20px) 0;border-bottom:1px solid var(--linea)}
+.sheet .items a:first-child{border-top:1px solid var(--linea)}
+.sheet .sheet-foot{display:grid;gap:12px;padding-top:18px;font-size:14px;color:var(--gris);opacity:0;transition:opacity .5s .3s}
+.menu-open .sheet .sheet-foot{opacity:1}
+.sheet .sheet-foot .btn{font-family:var(--fb);font-size:16px;text-transform:none;opacity:1;transform:none;display:inline-flex;height:52px;align-items:center}
+@media (min-width:1000px){.sheet{display:none}}
+.sheet{overflow-y:auto}
+@media (max-height:700px){.sheet .sheet-foot span{display:none}.sheet .items a{font-size:40px}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   [data-r]{opacity:1;transform:none;clip-path:none}
@@ -410,12 +422,15 @@ footer{padding-bottom:calc(60px + var(--safe-b))}
 </header>
 
 <nav class="sheet" id="sheet" aria-label="Menú">
+  <div class="items">
   <a href="#entrada"><small>01</small>Entrada</a>
   <a href="#espacios"><small>02</small>Espacios</a>
   <a href="#actividades"><small>03</small>Actividades</a>
   <a href="#horarios"><small>04</small>Horarios</a>
   <a href="#plan"><small>05</small>Plan anual</a>
   <a href="#contacto"><small>06</small>Contacto</a>
+  </div>
+  <div class="sheet-foot"><span>Av. General Flores 3430<br>Lun a vie 6 a 23 h · Sáb 9 a 17 h</span><a class="btn btn-wa" data-wa="Hola MegaStrong Uno! Quiero hacer una consulta." href="https://wa.me/59898494982" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Escribinos por WhatsApp</a></div>
 </nav>
 
 <nav class="rail" aria-label="Recorrido">
@@ -885,7 +900,7 @@ footer{padding-bottom:calc(60px + var(--safe-b))}
   const mb = $('.menu-btn');
   const toggle = (open) => { document.body.classList.toggle('menu-open', open); mb.setAttribute('aria-expanded', open); mb.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); };
   mb.addEventListener('click', () => toggle(!document.body.classList.contains('menu-open')));
-  $$('.sheet a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  $('.sheet a').forEach(a => a.addEventListener('click', () => toggle(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
 
   // Reveal
