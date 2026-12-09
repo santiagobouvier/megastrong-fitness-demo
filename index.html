@@ -900,7 +900,7 @@ footer{padding-bottom:calc(60px + var(--safe-b))}
   const mb = $('.menu-btn');
   const toggle = (open) => { document.body.classList.toggle('menu-open', open); mb.setAttribute('aria-expanded', open); mb.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); };
   mb.addEventListener('click', () => toggle(!document.body.classList.contains('menu-open')));
-  $('.sheet a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  $$('.sheet a').forEach(a => a.addEventListener('click', () => toggle(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
 
   // Reveal
